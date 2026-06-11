@@ -1,100 +1,19 @@
-﻿from pathlib import Path
+
+from pathlib import Path
 import json
+import tempfile
+
 import pandas as pd
 import streamlit as st
 
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
+
 st.set_page_config(
     page_title="DefenseQC Copilot",
-    page_icon="🛡️",
-    layout="wide",
-)
-
-# -----------------------------
-# Style
-# -----------------------------
-st.markdown(
-    """
-<style>
-.block-container {
-    padding-top: 1.5rem;
-    padding-bottom: 2rem;
-}
-.hero {
-    padding: 1.4rem 1.6rem;
-    border-radius: 18px;
-    background: linear-gradient(135deg, #111827 0%, #1f2937 55%, #374151 100%);
-    color: white;
-    margin-bottom: 1rem;
-}
-.hero h1 {
-    margin: 0;
-    font-size: 2.1rem;
-}
-.hero p {
-    margin-top: 0.6rem;
-    margin-bottom: 0;
-    color: #d1d5db;
-    font-size: 1.02rem;
-}
-.card {
-    padding: 1rem 1.1rem;
-    border-radius: 16px;
-    border: 1px solid #e5e7eb;
-    background: #ffffff;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-    margin-bottom: 0.9rem;
-}
-.card-title {
-    font-weight: 700;
-    font-size: 1.02rem;
-    margin-bottom: 0.35rem;
-}
-.small-muted {
-    color: #6b7280;
-    font-size: 0.88rem;
-}
-.badge-red {
-    display: inline-block;
-    padding: 0.18rem 0.55rem;
-    border-radius: 999px;
-    background: #fee2e2;
-    color: #991b1b;
-    font-weight: 700;
-    font-size: 0.78rem;
-}
-.badge-yellow {
-    display: inline-block;
-    padding: 0.18rem 0.55rem;
-    border-radius: 999px;
-    background: #fef3c7;
-    color: #92400e;
-    font-weight: 700;
-    font-size: 0.78rem;
-}
-.badge-green {
-    display: inline-block;
-    padding: 0.18rem 0.55rem;
-    border-radius: 999px;
-    background: #dcfce7;
-    color: #166534;
-    font-weight: 700;
-    font-size: 0.78rem;
-}
-.badge-gray {
-    display: inline-block;
-    padding: 0.18rem 0.55rem;
-    border-radius: 999px;
-    background: #e5e7eb;
-    color: #374151;
-    font-weight: 700;
-    font-size: 0.78rem;
-}
-</style>
-""",
-    unsafe_allow_html=True,
+    page_icon="???",
+    layout="centered",
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -102,63 +21,234 @@ REPORT_PATH = ROOT / "outputs" / "defenseq_plan_report.csv"
 INDEX_PATH = ROOT / "data" / "processed" / "dapa_unified_index.csv"
 
 
-# -----------------------------
-# Helpers
-# -----------------------------
-def safe_read_csv(path: Path):
+st.markdown(
+    """
+<style>
+.block-container {
+    max-width: 430px;
+    padding-top: 1.2rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-bottom: 2rem;
+}
+
+.main-title {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-top: 0.3rem;
+    margin-bottom: 0.2rem;
+}
+
+.green {
+    color: #2e7d32;
+}
+
+.subtitle {
+    color: #6b7280;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo-box {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: #eaf6ea;
+    border: 1px solid #cfe8cf;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: #2e7d32;
+}
+
+.profile-dot {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #374151;
+}
+
+.card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 26px;
+    padding: 1.1rem 0.8rem;
+    min-height: 180px;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+    text-align: center;
+    margin-bottom: 0.9rem;
+}
+
+.icon-circle {
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    background: #edf7ed;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin-bottom: 0.7rem;
+}
+
+.card-title {
+    font-size: 1.17rem;
+    font-weight: 800;
+    margin-bottom: 0.35rem;
+}
+
+.card-desc {
+    color: #6b7280;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    margin-bottom: 0.6rem;
+}
+
+.quick-box {
+    border-radius: 999px;
+    padding: 0.9rem 1rem;
+    background: #f2fbf2;
+    border: 1px solid #d8ead8;
+    color: #374151;
+    font-size: 0.92rem;
+    text-align: center;
+    margin-top: 0.8rem;
+}
+
+.metric-card {
+    background: #ffffff;
+    border-radius: 18px;
+    border: 1px solid #e5e7eb;
+    padding: 0.9rem;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.result-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+    padding: 0.95rem;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    margin-bottom: 0.8rem;
+}
+
+.result-title {
+    font-weight: 750;
+    font-size: 0.98rem;
+    margin-bottom: 0.45rem;
+}
+
+.muted {
+    color: #6b7280;
+    font-size: 0.84rem;
+}
+
+.badge-red {
+    display: inline-block;
+    background: #fee2e2;
+    color: #991b1b;
+    border-radius: 999px;
+    padding: 0.18rem 0.55rem;
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+.badge-yellow {
+    display: inline-block;
+    background: #fef3c7;
+    color: #92400e;
+    border-radius: 999px;
+    padding: 0.18rem 0.55rem;
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+.badge-green {
+    display: inline-block;
+    background: #dcfce7;
+    color: #166534;
+    border-radius: 999px;
+    padding: 0.18rem 0.55rem;
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+.stButton > button {
+    width: 100%;
+    border-radius: 999px;
+    border: 1px solid #d8ead8;
+    background: #f2fbf2;
+    color: #2e7d32;
+    font-weight: 800;
+}
+
+[data-testid="stMetricValue"] {
+    font-size: 1.35rem;
+}
+
+hr {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+}
+</style>
+""",
+    unsafe_allow_html=True,
+)
+
+
+def load_csv(path: Path):
     if path.exists():
         return pd.read_csv(path)
     return pd.DataFrame()
 
 
-def badge(decision: str):
-    text = str(decision)
-    if "Re-check" in text or "재검수" in text:
-        return '<span class="badge-red">Re-check required</span>'
-    if "Caution" in text or "주의" in text:
-        return '<span class="badge-yellow">Caution review</span>'
-    if "General" in text or "일반" in text:
-        return '<span class="badge-green">General review</span>'
-    return f'<span class="badge-gray">{text}</span>'
-
-
-def short_text(x, n=120):
-    x = "" if pd.isna(x) else str(x)
-    return x if len(x) <= n else x[:n] + "..."
-
-
-def normalize_report(df: pd.DataFrame):
-    if df.empty:
-        return df
-
+def ensure_cols(df: pd.DataFrame):
     df = df.copy()
-
     for col in ["title_text", "search_text", "qc_decision", "qc_categories", "checklist_json"]:
         if col not in df.columns:
             df[col] = ""
-
     if "similarity" not in df.columns:
         df["similarity"] = 0.0
-
     if "qc_score" not in df.columns:
         df["qc_score"] = 0.0
-
     if "checklist_count" not in df.columns:
         df["checklist_count"] = 0
-
     return df
+
+
+def decision_badge(decision):
+    d = str(decision)
+    if "Re-check" in d or "???" in d:
+        return '<span class="badge-red">??? ??</span>'
+    if "Caution" in d or "??" in d:
+        return '<span class="badge-yellow">?? ??</span>'
+    return '<span class="badge-green">?? ??</span>'
+
+
+def short(x, n=75):
+    x = "" if pd.isna(x) else str(x)
+    return x if len(x) <= n else x[:n] + "..."
 
 
 def parse_checklist(value):
     if pd.isna(value):
         return []
-    if isinstance(value, list):
-        return value
-
     text = str(value).strip()
     if not text:
         return []
-
     try:
         obj = json.loads(text)
         if isinstance(obj, list):
@@ -167,29 +257,21 @@ def parse_checklist(value):
             return obj.get("items", [])
     except Exception:
         pass
+    return [line.strip() for line in text.split("\\n") if line.strip()]
 
-    return [line.strip() for line in text.split("\n") if line.strip()]
 
-
-def build_live_search(index_df: pd.DataFrame, query: str, topk: int):
+def search_index(query, topk):
+    index_df = load_csv(INDEX_PATH)
     if index_df.empty:
         return pd.DataFrame()
 
-    df = index_df.copy()
-
-    for col in ["title_text", "search_text"]:
-        if col not in df.columns:
-            df[col] = ""
+    index_df = ensure_cols(index_df)
 
     corpus = (
-        df["title_text"].fillna("").astype(str)
+        index_df["title_text"].fillna("").astype(str)
         + " "
-        + df["search_text"].fillna("").astype(str)
+        + index_df["search_text"].fillna("").astype(str)
     ).tolist()
-
-    query = query.strip()
-    if not query:
-        return pd.DataFrame()
 
     vectorizer = TfidfVectorizer(
         analyzer="char_wb",
@@ -201,264 +283,327 @@ def build_live_search(index_df: pd.DataFrame, query: str, topk: int):
     X = vectorizer.fit_transform(corpus + [query])
     sims = cosine_similarity(X[-1], X[:-1]).ravel()
 
-    df["similarity"] = sims
-    df = df.sort_values("similarity", ascending=False).head(topk)
+    result = index_df.copy()
+    result["similarity"] = sims
+    result = result.sort_values("similarity", ascending=False).head(topk)
 
     try:
         from defenseq_rules import enrich_report_rows
-        df = enrich_report_rows(df)
+        result = enrich_report_rows(result)
     except Exception:
         pass
 
-    return normalize_report(df)
+    return ensure_cols(result)
 
 
-def render_result_card(row, idx):
-    title = short_text(row.get("title_text", ""), 180)
-    decision = row.get("qc_decision", "")
-    similarity = row.get("similarity", 0)
-    qc_score = row.get("qc_score", 0)
-    cats = row.get("qc_categories", "")
-    checklist_count = row.get("checklist_count", 0)
-
-    try:
-        similarity = float(similarity)
-    except Exception:
-        similarity = 0.0
-
-    try:
-        qc_score = float(qc_score)
-    except Exception:
-        qc_score = 0.0
-
+def render_header():
     st.markdown(
-        f"""
-<div class="card">
-    <div class="card-title">{idx}. {title}</div>
-    <div>{badge(decision)}</div>
-    <div class="small-muted" style="margin-top:0.45rem;">
-        Similarity: {similarity:.3f} · QC score: {qc_score:.3f} · Checklist items: {checklist_count}
-    </div>
-    <div class="small-muted" style="margin-top:0.25rem;">
-        Categories: {short_text(cats, 140)}
-    </div>
+        """
+<div class="top-row">
+    <div class="logo-box">QC</div>
+    <div class="profile-dot">??</div>
 </div>
+<div class="main-title">DefenseQC <span class="green">Copilot</span></div>
+<div class="subtitle">UAV ? ???? ?? ? ???? ??</div>
 """,
         unsafe_allow_html=True,
     )
 
 
-# -----------------------------
-# Load data
-# -----------------------------
-report_df = normalize_report(safe_read_csv(REPORT_PATH))
-index_df = safe_read_csv(INDEX_PATH)
+def go(page):
+    st.session_state["page"] = page
+    st.rerun()
 
-# -----------------------------
-# Header
-# -----------------------------
-st.markdown(
-    """
-<div class="hero">
-    <h1>DefenseQC Copilot</h1>
-    <p>AI-assisted pre-delivery quality checklist generator for UAV and defense components</p>
+
+def render_home():
+    render_header()
+
+    report_df = ensure_cols(load_csv(REPORT_PATH))
+
+    if not report_df.empty:
+        total = len(report_df)
+        decisions = report_df["qc_decision"].fillna("").astype(str)
+        recheck = decisions.str.contains("Re-check|???", regex=True).sum()
+        caution = decisions.str.contains("Caution|??", regex=True).sum()
+        avg_qc = pd.to_numeric(report_df["qc_score"], errors="coerce").fillna(0).mean()
+
+        c1, c2, c3 = st.columns(3)
+        c1.metric("??", f"{total}?")
+        c2.metric("???", f"{recheck}?")
+        c3.metric("QC", f"{avg_qc:.3f}")
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.markdown(
+            """
+<div class="card">
+    <div class="icon-circle">??</div>
+    <div class="card-title">?? ?? ??</div>
+    <div class="card-desc">??? ?? ????? ?? ??? ?????.</div>
 </div>
 """,
-    unsafe_allow_html=True,
-)
+            unsafe_allow_html=True,
+        )
+        if st.button("????", key="btn_search"):
+            go("search")
 
-st.caption(
-    "DAPA public procurement data → similar case search → QC category inference → checklist generation → AI risk prediction"
-)
+    with col2:
+        st.markdown(
+            """
+<div class="card">
+    <div class="icon-circle">??</div>
+    <div class="card-title">AI ??? ??</div>
+    <div class="card-desc">?? ???? ?? ? ???? ?????.</div>
+</div>
+""",
+            unsafe_allow_html=True,
+        )
+        if st.button("????", key="btn_ai"):
+            go("ai")
 
-# -----------------------------
-# Sidebar search
-# -----------------------------
-st.sidebar.title("DefenseQC Search")
+    col3, col4 = st.columns(2)
 
-query = st.sidebar.text_input(
-    "Procurement query",
-    value="UAV sensor battery cable connector",
-)
+    with col3:
+        st.markdown(
+            """
+<div class="card">
+    <div class="icon-circle">??</div>
+    <div class="card-title">????? OCR</div>
+    <div class="card-desc">?????? ?? ???? ?????.</div>
+</div>
+""",
+            unsafe_allow_html=True,
+        )
+        if st.button("OCR ??", key="btn_ocr"):
+            go("ocr")
 
-topk = st.sidebar.slider("Number of results", 5, 50, 15, 5)
+    with col4:
+        st.markdown(
+            """
+<div class="card">
+    <div class="icon-circle">??</div>
+    <div class="card-title">?? ?? ??</div>
+    <div class="card-desc">?? ???? ?? ??? ?????.</div>
+</div>
+""",
+            unsafe_allow_html=True,
+        )
+        if st.button("?? ??", key="btn_vision"):
+            go("vision")
 
-run_search = st.sidebar.button("Search DAPA index", use_container_width=True)
+    st.markdown(
+        """
+<div class="quick-box">?? <b>?? ??:</b> ?? ?? ? ?? ?? ?? ? ?? ??</div>
+""",
+        unsafe_allow_html=True,
+    )
 
-st.sidebar.divider()
-st.sidebar.caption("Tip: try queries such as battery module, cable assembly, UAV sensor, fire sensor, maintenance module.")
 
-if run_search:
-    live_df = build_live_search(index_df, query, topk)
-    st.session_state["active_df"] = live_df
-    st.session_state["active_query"] = query
-else:
-    if "active_df" not in st.session_state:
-        st.session_state["active_df"] = report_df
-        st.session_state["active_query"] = "Saved pipeline report"
+def render_search():
+    if st.button("? ???"):
+        go("home")
 
-active_df = normalize_report(st.session_state.get("active_df", report_df))
-active_query = st.session_state.get("active_query", "Saved pipeline report")
+    st.header("?? ?? ??")
+    st.caption("????? ?? ????? ?? ??? ??? ??? ????.")
 
-# -----------------------------
-# Metrics
-# -----------------------------
-total_cases = len(active_df)
+    query = st.text_input(
+        "??? ??/?? ???",
+        value="UAV ?? ?? ??? ???",
+    )
+    topk = st.slider("?? ??", 5, 30, 10, 5)
 
-decision_counts = active_df["qc_decision"].fillna("").astype(str).value_counts().to_dict()
-recheck_count = sum(v for k, v in decision_counts.items() if "Re-check" in k or "재검수" in k)
-caution_count = sum(v for k, v in decision_counts.items() if "Caution" in k or "주의" in k)
-general_count = sum(v for k, v in decision_counts.items() if "General" in k or "일반" in k)
+    if st.button("?? ??"):
+        with st.spinner("?? ?? ?? ?..."):
+            result = search_index(query, topk)
+        st.session_state["search_result"] = result
 
-avg_qc = 0.0
-if not active_df.empty and "qc_score" in active_df.columns:
-    avg_qc = pd.to_numeric(active_df["qc_score"], errors="coerce").fillna(0).mean()
+    result = st.session_state.get("search_result", pd.DataFrame())
 
-m1, m2, m3, m4 = st.columns(4)
-m1.metric("Cases", total_cases)
-m2.metric("Re-check", recheck_count)
-m3.metric("Caution", caution_count)
-m4.metric("Avg QC score", f"{avg_qc:.3f}")
+    if result.empty:
+        st.info("???? ???? ?? ??? ?????.")
+        return
 
-# -----------------------------
-# Tabs
-# -----------------------------
-tab_search, tab_cards, tab_ai, tab_scope = st.tabs(
-    ["Search Results", "Checklist Cards", "AI Risk Model", "MVP Scope"]
-)
-
-with tab_search:
-    st.subheader("Search Results")
-    st.write("Current query:", active_query)
-
-    if active_df.empty:
-        st.warning("No data found. Run src/run_pipeline.py first or search again.")
-    else:
-        show_cols = [
-            c for c in [
-                "title_text",
-                "similarity",
-                "qc_decision",
-                "qc_score",
-                "qc_categories",
-                "checklist_count",
-            ] if c in active_df.columns
-        ]
-
-        st.dataframe(
-            active_df[show_cols],
-            use_container_width=True,
-            hide_index=True,
+    for i, (_, row) in enumerate(result.iterrows(), start=1):
+        st.markdown(
+            f"""
+<div class="result-card">
+    <div class="result-title">{i}. {short(row.get("title_text", ""), 90)}</div>
+    {decision_badge(row.get("qc_decision", ""))}
+    <div class="muted" style="margin-top:0.45rem;">
+        ??? {float(row.get("similarity", 0)):.3f} ? QC ?? {float(row.get("qc_score", 0)):.3f} ? ???? {row.get("checklist_count", 0)}?
+    </div>
+    <div class="muted">??: {short(row.get("qc_categories", ""), 90)}</div>
+</div>
+""",
+            unsafe_allow_html=True,
         )
 
-        st.subheader("Risk Distribution")
-        dist = active_df["qc_decision"].fillna("Unknown").astype(str).value_counts()
-        st.bar_chart(dist)
+        checklist = parse_checklist(row.get("checklist_json", ""))
+        if checklist:
+            with st.expander("??? ??"):
+                for j, item in enumerate(checklist, start=1):
+                    if isinstance(item, dict):
+                        name = item.get("item") or item.get("title") or str(item)
+                        desc = item.get("description") or item.get("detail") or ""
+                        st.write(f"{j}. **{name}**")
+                        if desc:
+                            st.caption(desc)
+                    else:
+                        st.write(f"{j}. {item}")
 
-with tab_cards:
-    st.subheader("Pre-delivery QC Checklist Cards")
 
-    if active_df.empty:
-        st.warning("No checklist results available.")
-    else:
-        for i, (_, row) in enumerate(active_df.iterrows(), start=1):
-            render_result_card(row, i)
+def render_ai():
+    if st.button("? ???"):
+        go("home")
 
-            checklist = parse_checklist(row.get("checklist_json", ""))
-            if checklist:
-                with st.expander(f"Open checklist #{i}"):
-                    for j, item in enumerate(checklist, start=1):
-                        if isinstance(item, dict):
-                            name = item.get("item") or item.get("title") or str(item)
-                            desc = item.get("description") or item.get("detail") or ""
-                            st.write(f"{j}. **{name}**")
-                            if desc:
-                                st.caption(desc)
-                        else:
-                            st.write(f"{j}. {item}")
+    st.header("AI ??? ??")
+    st.caption("DefenseQC ?? ??? pseudo-label? ??? ??? AI ?????.")
 
-with tab_ai:
-    st.subheader("AI Risk Prediction Model")
-    st.caption(
-        "Pilot AI model: DefenseQC rule-based decisions are used as pseudo-labels. "
-        "The model learns a TF-IDF + Logistic Regression classifier."
+    text = st.text_area(
+        "???/???? ??",
+        value="TICN battery module cable connector UAV sensor",
+        height=120,
     )
+
+    col1, col2 = st.columns(2)
 
     try:
         from ai_risk_model import predict_ai_risk, train_ai_risk_model
 
-        col1, col2 = st.columns([3, 1])
-
         with col1:
-            ai_input = st.text_area(
-                "Input new procurement text",
-                value=query,
-                height=100,
-            )
+            if st.button("AI ?? ??"):
+                with st.spinner("AI ?? ?..."):
+                    result = predict_ai_risk(text)
+                st.session_state["ai_result"] = result
 
         with col2:
-            retrain = st.button("Retrain model", use_container_width=True)
+            if st.button("?? ???"):
+                with st.spinner("?? ??? ?..."):
+                    _, info = train_ai_risk_model()
+                st.success("??? ??")
+                st.json(info)
 
-        if retrain:
-            with st.spinner("Training AI model..."):
-                model, info = train_ai_risk_model()
-            st.success("Training completed.")
-            st.json(info)
-
-        if st.button("Predict risk", use_container_width=True):
-            with st.spinner("Predicting..."):
-                result = predict_ai_risk(ai_input)
-
+        result = st.session_state.get("ai_result")
+        if result:
+            st.markdown("---")
             c1, c2 = st.columns(2)
-            c1.metric("Predicted decision", result["ai_decision"])
-            c2.metric("Confidence", "-" if result["confidence"] is None else result["confidence"])
+            c1.metric("AI ??", result["ai_decision"])
+            c2.metric("???", "-" if result["confidence"] is None else result["confidence"])
 
-            st.write("Prediction probabilities")
+            st.write("??? ??")
             st.json(result.get("probabilities", {}))
 
-            st.info(
-                "This is a pilot model. It does not replace final quality inspection. "
-                "It supports pre-delivery prioritization."
-            )
+            st.info("?? ??? ?? ??? ??? ??? DefenseQC ?? ?? ??? ??? ??? ?????.")
 
     except Exception as e:
-        st.warning("AI model is not available.")
+        st.warning("AI ??? ???? ?????.")
         st.code(str(e))
 
-with tab_scope:
-    st.subheader("MVP Scope")
 
-    c1, c2 = st.columns(2)
+def render_ocr():
+    if st.button("? ???"):
+        go("home")
 
-    with c1:
-        st.markdown(
-            """
-### Current functions
-- DAPA procurement data collection
-- Similar procurement case search
-- QC category inference
-- Pre-delivery checklist generation
-- Re-check risk recommendation
-- Pilot AI risk classification
-"""
-        )
+    st.header("????? OCR")
+    st.caption("????? PDF ?? ?? ?? ????? ???? ???? ?? ??? ?????.")
 
-    with c2:
-        st.markdown(
-            """
-### Next expansion
-- Test certificate PDF OCR
-- Product label OCR
-- Exterior damage detection
-- Final inspection decision support
-- Human-in-the-loop checklist editing
-"""
-        )
-
-    st.markdown(
-        """
-### Positioning
-DefenseQC Copilot is not a final quality certification system.  
-It is a pre-delivery inspection support tool that helps quality managers reduce missing documents, label mismatches, and overlooked checklist items.
-"""
+    uploaded = st.file_uploader(
+        "PDF / PNG / JPG ???",
+        type=["pdf", "png", "jpg", "jpeg"],
     )
+
+    expected = st.text_input(
+        "??? ??/???",
+        value="",
+        placeholder="?: TICN? 2??? ??",
+    )
+
+    if uploaded is None:
+        st.info("????? PDF ?? ?? ???? ??????.")
+        return
+
+    try:
+        from ocr_utils import ocr_image, ocr_pdf, check_required_fields, compare_with_expected
+
+        suffix = Path(uploaded.name).suffix.lower()
+
+        with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
+            tmp.write(uploaded.getbuffer())
+            tmp_path = tmp.name
+
+        with st.spinner("OCR ?? ?..."):
+            if suffix == ".pdf":
+                ocr_text, ocr_rows = ocr_pdf(tmp_path)
+            else:
+                ocr_text, ocr_rows = ocr_image(tmp_path)
+
+            summary, table = check_required_fields(ocr_text)
+            compare = compare_with_expected(ocr_text, expected)
+
+        c1, c2 = st.columns(2)
+        c1.metric("OCR ??", summary["OCR ?? ??"])
+        c2.metric("?? ??", f'{summary["?? ?? ?? ?"]}?')
+
+        if compare["???"] is not None:
+            st.metric("?? ?? ???", compare["???"])
+            st.caption(compare["??"])
+
+        st.write("?? ?? ??")
+        st.dataframe(table, use_container_width=True, hide_index=True)
+
+        with st.expander("OCR ?? ???"):
+            st.text_area("?? ??", value=ocr_text, height=220)
+
+        with st.expander("OCR ?? ??"):
+            st.dataframe(ocr_rows, use_container_width=True, hide_index=True)
+
+    except Exception as e:
+        st.warning("OCR ?? ??? ??????.")
+        st.code(str(e))
+
+
+def render_vision():
+    if st.button("? ???"):
+        go("home")
+
+    st.header("?? ?? ??")
+    st.caption("?? ???? ?? ?? ??? ???? ?? ?????.")
+
+    uploaded = st.file_uploader(
+        "?? ?? ??? ???",
+        type=["png", "jpg", "jpeg"],
+    )
+
+    if uploaded is None:
+        st.info("?? ??? ????? ?? ?? ?? ??? ???? ??? ??? ? ????.")
+        st.markdown(
+            """
+?? ??:
+- MVTec AD / AD2 ??? ?? PatchCore ?? PaDiM ?? ??
+- ?? ?? ?? ???? ???? ?? ?? ?? ??
+"""
+        )
+        return
+
+    st.image(uploaded, caption="???? ?? ???", use_container_width=True)
+    st.warning("?? ????? ??? ??? ?????. AD2 ?? ??? ???? ?? ?? ??? ??? ? ????.")
+
+
+if "page" not in st.session_state:
+    st.session_state["page"] = "home"
+
+page = st.session_state["page"]
+
+if page == "home":
+    render_home()
+elif page == "search":
+    render_search()
+elif page == "ai":
+    render_ai()
+elif page == "ocr":
+    render_ocr()
+elif page == "vision":
+    render_vision()
+else:
+    render_home()
