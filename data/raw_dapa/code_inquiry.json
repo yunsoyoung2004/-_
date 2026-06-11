@@ -1,0 +1,827 @@
+{
+  "service": "code_inquiry",
+  "kind": "????",
+  "operation": "getOrntCodeList",
+  "status": 200,
+  "url": "https://apis.data.go.kr/1690000/CodeInqireService/getOrntCodeList?serviceKey=48c060e3076075f8a6d342e921390ec0cc4b0b98a9ff2d8d0c40f177f694494c&pageNo=1&numOfRows=100&type=json&_type=json",
+  "n_items": 100,
+  "items": [
+    {
+      "code": "000",
+      "codeNm": "미등록"
+    },
+    {
+      "code": "AQX",
+      "codeNm": "국방기술품질원"
+    },
+    {
+      "code": "ATC",
+      "codeNm": "국군수송사령부"
+    },
+    {
+      "code": "AVA",
+      "codeNm": "국방부군비검증단"
+    },
+    {
+      "code": "BAA",
+      "codeNm": "청장실"
+    },
+    {
+      "code": "BAB",
+      "codeNm": "차장실"
+    },
+    {
+      "code": "BAC",
+      "codeNm": "대변인실"
+    },
+    {
+      "code": "BAT",
+      "codeNm": "전략기획TF"
+    },
+    {
+      "code": "BAX",
+      "codeNm": "방위사업청"
+    },
+    {
+      "code": "BBV",
+      "codeNm": "조직관리팀"
+    },
+    {
+      "code": "BCA",
+      "codeNm": "감사기획담당관(구:11/05)"
+    },
+    {
+      "code": "BCB",
+      "codeNm": "획득감사담당관(구:11/05)"
+    },
+    {
+      "code": "BCC",
+      "codeNm": "공직감사담당관"
+    },
+    {
+      "code": "BCD",
+      "codeNm": "사업감사담당관"
+    },
+    {
+      "code": "BCE",
+      "codeNm": "고객지원센터"
+    },
+    {
+      "code": "BCF",
+      "codeNm": "고객지원담당관"
+    },
+    {
+      "code": "BCG",
+      "codeNm": "종합민원상담실"
+    },
+    {
+      "code": "BCH",
+      "codeNm": "사업감사1담당관"
+    },
+    {
+      "code": "BCI",
+      "codeNm": "사업감사2담당관"
+    },
+    {
+      "code": "BCX",
+      "codeNm": "감사관실"
+    },
+    {
+      "code": "BDA",
+      "codeNm": "재정계획담당관(구:03/22)"
+    },
+    {
+      "code": "BDB",
+      "codeNm": "예산운용담당관(구:03/22)"
+    },
+    {
+      "code": "BDC",
+      "codeNm": "정보화기획담당관(구:03/22)"
+    },
+    {
+      "code": "BDD",
+      "codeNm": "회계제도담당관(구:03/22)"
+    },
+    {
+      "code": "BDE",
+      "codeNm": "재정운영담당관(구:03/22)"
+    },
+    {
+      "code": "BDX",
+      "codeNm": "재정정보화기획관(구:03/22)"
+    },
+    {
+      "code": "BEA",
+      "codeNm": "재정계획담당관"
+    },
+    {
+      "code": "BEB",
+      "codeNm": "재정운영담당관"
+    },
+    {
+      "code": "BEC",
+      "codeNm": "사업분석담당관"
+    },
+    {
+      "code": "BEX",
+      "codeNm": "재정분석기획관"
+    },
+    {
+      "code": "BFA",
+      "codeNm": "정책조정담당관"
+    },
+    {
+      "code": "BFC",
+      "codeNm": "재정운용담당관(구:11/05)"
+    },
+    {
+      "code": "BFD",
+      "codeNm": "규제개혁법무담당관"
+    },
+    {
+      "code": "BFE",
+      "codeNm": "성과관리팀"
+    },
+    {
+      "code": "BFF",
+      "codeNm": "성과관리TF"
+    },
+    {
+      "code": "BFG",
+      "codeNm": "행정관리담당관"
+    },
+    {
+      "code": "BFH",
+      "codeNm": "창조행정담당관"
+    },
+    {
+      "code": "BFI",
+      "codeNm": "인력개발담당관"
+    },
+    {
+      "code": "BFJ",
+      "codeNm": "정보화데이터담당관"
+    },
+    {
+      "code": "BFT",
+      "codeNm": "방위사업교육T/F"
+    },
+    {
+      "code": "BFX",
+      "codeNm": "기획조정관"
+    },
+    {
+      "code": "BHA",
+      "codeNm": "획득정책과"
+    },
+    {
+      "code": "BHB",
+      "codeNm": "획득기반과"
+    },
+    {
+      "code": "BHC",
+      "codeNm": "기술기획과"
+    },
+    {
+      "code": "BHD",
+      "codeNm": "전력계획과(구:11/05)"
+    },
+    {
+      "code": "BHE",
+      "codeNm": "품질관리과"
+    },
+    {
+      "code": "BHF",
+      "codeNm": "절충교역과"
+    },
+    {
+      "code": "BHG",
+      "codeNm": "표준기획과"
+    },
+    {
+      "code": "BHX",
+      "codeNm": "획득기획국"
+    },
+    {
+      "code": "BJA",
+      "codeNm": "방산정책과"
+    },
+    {
+      "code": "BJB",
+      "codeNm": "국제협력과"
+    },
+    {
+      "code": "BJC",
+      "codeNm": "원가기준과(구:11/05)"
+    },
+    {
+      "code": "BJD",
+      "codeNm": "군수무관운영실"
+    },
+    {
+      "code": "BJE",
+      "codeNm": "국제방산협력과"
+    },
+    {
+      "code": "BJF",
+      "codeNm": "방산지원과"
+    },
+    {
+      "code": "BJG",
+      "codeNm": "수출진흥과"
+    },
+    {
+      "code": "BJH",
+      "codeNm": "인증기획과"
+    },
+    {
+      "code": "BJN",
+      "codeNm": "방산일자리과"
+    },
+    {
+      "code": "BJX",
+      "codeNm": "방산진흥국"
+    },
+    {
+      "code": "BJZ",
+      "codeNm": "통합방산전시회 개최준비TF"
+    },
+    {
+      "code": "BKA",
+      "codeNm": "국제협력팀"
+    },
+    {
+      "code": "BKB",
+      "codeNm": "체계개발관리팀"
+    },
+    {
+      "code": "BKC",
+      "codeNm": "체계개발1팀"
+    },
+    {
+      "code": "BKD",
+      "codeNm": "체계개발2팀"
+    },
+    {
+      "code": "BKE",
+      "codeNm": "연구개발총괄팀"
+    },
+    {
+      "code": "BKF",
+      "codeNm": "국방규격팀"
+    },
+    {
+      "code": "BLA",
+      "codeNm": "사업분석과(구:03/22)"
+    },
+    {
+      "code": "BLB",
+      "codeNm": "비용분석과(구:11/05)"
+    },
+    {
+      "code": "BLC",
+      "codeNm": "지상시험평가과(구편제)"
+    },
+    {
+      "code": "BLD",
+      "codeNm": "해상시험평가과(구편제)"
+    },
+    {
+      "code": "BLE",
+      "codeNm": "공중시험평가과(구편제)"
+    },
+    {
+      "code": "BLF",
+      "codeNm": "감항인증T/F(구)"
+    },
+    {
+      "code": "BLG",
+      "codeNm": "시험평가1과(구)"
+    },
+    {
+      "code": "BLH",
+      "codeNm": "시험평가2과(구)"
+    },
+    {
+      "code": "BLI",
+      "codeNm": "인증기획과(구)"
+    },
+    {
+      "code": "BLJ",
+      "codeNm": "표준기획과(구)"
+    },
+    {
+      "code": "BLX",
+      "codeNm": "분석시험평가국(구)"
+    },
+    {
+      "code": "BMA",
+      "codeNm": "행정관리팀"
+    },
+    {
+      "code": "BMB",
+      "codeNm": "공무원인사팀"
+    },
+    {
+      "code": "BMC",
+      "codeNm": "군인사팀"
+    },
+    {
+      "code": "BMD",
+      "codeNm": "경리팀"
+    },
+    {
+      "code": "BME",
+      "codeNm": "보급관리팀"
+    },
+    {
+      "code": "BMF",
+      "codeNm": "시설관리팀"
+    },
+    {
+      "code": "BMG",
+      "codeNm": "비상계획팀"
+    },
+    {
+      "code": "BMH",
+      "codeNm": "보안지원팀"
+    },
+    {
+      "code": "BMI",
+      "codeNm": "지원관리팀"
+    },
+    {
+      "code": "BMJ",
+      "codeNm": "인사기획팀"
+    },
+    {
+      "code": "BMK",
+      "codeNm": "인사운영팀"
+    },
+    {
+      "code": "BML",
+      "codeNm": "경리보급팀"
+    },
+    {
+      "code": "BMX",
+      "codeNm": "운영지원과"
+    },
+    {
+      "code": "BNS",
+      "codeNm": "정책조정혁신담당관"
+    },
+    {
+      "code": "BNT",
+      "codeNm": "조직인사담당관"
+    },
+    {
+      "code": "BOA",
+      "codeNm": "통제정책담당관"
+    },
+    {
+      "code": "BOB",
+      "codeNm": "품목통제담당관"
+    },
+    {
+      "code": "BOC",
+      "codeNm": "기술통제담당관"
+    },
+    {
+      "code": "BOD",
+      "codeNm": "품목심사담당관"
+    },
+    {
+      "code": "BOE",
+      "codeNm": "기술분석담당관"
+    },
+    {
+      "code": "BOF",
+      "codeNm": "품목기술심사담당관"
+    },
+    {
+      "code": "BOX",
+      "codeNm": " 방산기술통제관"
+    },
+    {
+      "code": "BPA",
+      "codeNm": "분석평가국"
+    }
+  ],
+  "raw": {
+    "response": {
+      "header": {
+        "resultCode": "00",
+        "resultMsg": "NORMAL SERVICE."
+      },
+      "body": {
+        "items": {
+          "item": [
+            {
+              "code": "000",
+              "codeNm": "미등록"
+            },
+            {
+              "code": "AQX",
+              "codeNm": "국방기술품질원"
+            },
+            {
+              "code": "ATC",
+              "codeNm": "국군수송사령부"
+            },
+            {
+              "code": "AVA",
+              "codeNm": "국방부군비검증단"
+            },
+            {
+              "code": "BAA",
+              "codeNm": "청장실"
+            },
+            {
+              "code": "BAB",
+              "codeNm": "차장실"
+            },
+            {
+              "code": "BAC",
+              "codeNm": "대변인실"
+            },
+            {
+              "code": "BAT",
+              "codeNm": "전략기획TF"
+            },
+            {
+              "code": "BAX",
+              "codeNm": "방위사업청"
+            },
+            {
+              "code": "BBV",
+              "codeNm": "조직관리팀"
+            },
+            {
+              "code": "BCA",
+              "codeNm": "감사기획담당관(구:11/05)"
+            },
+            {
+              "code": "BCB",
+              "codeNm": "획득감사담당관(구:11/05)"
+            },
+            {
+              "code": "BCC",
+              "codeNm": "공직감사담당관"
+            },
+            {
+              "code": "BCD",
+              "codeNm": "사업감사담당관"
+            },
+            {
+              "code": "BCE",
+              "codeNm": "고객지원센터"
+            },
+            {
+              "code": "BCF",
+              "codeNm": "고객지원담당관"
+            },
+            {
+              "code": "BCG",
+              "codeNm": "종합민원상담실"
+            },
+            {
+              "code": "BCH",
+              "codeNm": "사업감사1담당관"
+            },
+            {
+              "code": "BCI",
+              "codeNm": "사업감사2담당관"
+            },
+            {
+              "code": "BCX",
+              "codeNm": "감사관실"
+            },
+            {
+              "code": "BDA",
+              "codeNm": "재정계획담당관(구:03/22)"
+            },
+            {
+              "code": "BDB",
+              "codeNm": "예산운용담당관(구:03/22)"
+            },
+            {
+              "code": "BDC",
+              "codeNm": "정보화기획담당관(구:03/22)"
+            },
+            {
+              "code": "BDD",
+              "codeNm": "회계제도담당관(구:03/22)"
+            },
+            {
+              "code": "BDE",
+              "codeNm": "재정운영담당관(구:03/22)"
+            },
+            {
+              "code": "BDX",
+              "codeNm": "재정정보화기획관(구:03/22)"
+            },
+            {
+              "code": "BEA",
+              "codeNm": "재정계획담당관"
+            },
+            {
+              "code": "BEB",
+              "codeNm": "재정운영담당관"
+            },
+            {
+              "code": "BEC",
+              "codeNm": "사업분석담당관"
+            },
+            {
+              "code": "BEX",
+              "codeNm": "재정분석기획관"
+            },
+            {
+              "code": "BFA",
+              "codeNm": "정책조정담당관"
+            },
+            {
+              "code": "BFC",
+              "codeNm": "재정운용담당관(구:11/05)"
+            },
+            {
+              "code": "BFD",
+              "codeNm": "규제개혁법무담당관"
+            },
+            {
+              "code": "BFE",
+              "codeNm": "성과관리팀"
+            },
+            {
+              "code": "BFF",
+              "codeNm": "성과관리TF"
+            },
+            {
+              "code": "BFG",
+              "codeNm": "행정관리담당관"
+            },
+            {
+              "code": "BFH",
+              "codeNm": "창조행정담당관"
+            },
+            {
+              "code": "BFI",
+              "codeNm": "인력개발담당관"
+            },
+            {
+              "code": "BFJ",
+              "codeNm": "정보화데이터담당관"
+            },
+            {
+              "code": "BFT",
+              "codeNm": "방위사업교육T/F"
+            },
+            {
+              "code": "BFX",
+              "codeNm": "기획조정관"
+            },
+            {
+              "code": "BHA",
+              "codeNm": "획득정책과"
+            },
+            {
+              "code": "BHB",
+              "codeNm": "획득기반과"
+            },
+            {
+              "code": "BHC",
+              "codeNm": "기술기획과"
+            },
+            {
+              "code": "BHD",
+              "codeNm": "전력계획과(구:11/05)"
+            },
+            {
+              "code": "BHE",
+              "codeNm": "품질관리과"
+            },
+            {
+              "code": "BHF",
+              "codeNm": "절충교역과"
+            },
+            {
+              "code": "BHG",
+              "codeNm": "표준기획과"
+            },
+            {
+              "code": "BHX",
+              "codeNm": "획득기획국"
+            },
+            {
+              "code": "BJA",
+              "codeNm": "방산정책과"
+            },
+            {
+              "code": "BJB",
+              "codeNm": "국제협력과"
+            },
+            {
+              "code": "BJC",
+              "codeNm": "원가기준과(구:11/05)"
+            },
+            {
+              "code": "BJD",
+              "codeNm": "군수무관운영실"
+            },
+            {
+              "code": "BJE",
+              "codeNm": "국제방산협력과"
+            },
+            {
+              "code": "BJF",
+              "codeNm": "방산지원과"
+            },
+            {
+              "code": "BJG",
+              "codeNm": "수출진흥과"
+            },
+            {
+              "code": "BJH",
+              "codeNm": "인증기획과"
+            },
+            {
+              "code": "BJN",
+              "codeNm": "방산일자리과"
+            },
+            {
+              "code": "BJX",
+              "codeNm": "방산진흥국"
+            },
+            {
+              "code": "BJZ",
+              "codeNm": "통합방산전시회 개최준비TF"
+            },
+            {
+              "code": "BKA",
+              "codeNm": "국제협력팀"
+            },
+            {
+              "code": "BKB",
+              "codeNm": "체계개발관리팀"
+            },
+            {
+              "code": "BKC",
+              "codeNm": "체계개발1팀"
+            },
+            {
+              "code": "BKD",
+              "codeNm": "체계개발2팀"
+            },
+            {
+              "code": "BKE",
+              "codeNm": "연구개발총괄팀"
+            },
+            {
+              "code": "BKF",
+              "codeNm": "국방규격팀"
+            },
+            {
+              "code": "BLA",
+              "codeNm": "사업분석과(구:03/22)"
+            },
+            {
+              "code": "BLB",
+              "codeNm": "비용분석과(구:11/05)"
+            },
+            {
+              "code": "BLC",
+              "codeNm": "지상시험평가과(구편제)"
+            },
+            {
+              "code": "BLD",
+              "codeNm": "해상시험평가과(구편제)"
+            },
+            {
+              "code": "BLE",
+              "codeNm": "공중시험평가과(구편제)"
+            },
+            {
+              "code": "BLF",
+              "codeNm": "감항인증T/F(구)"
+            },
+            {
+              "code": "BLG",
+              "codeNm": "시험평가1과(구)"
+            },
+            {
+              "code": "BLH",
+              "codeNm": "시험평가2과(구)"
+            },
+            {
+              "code": "BLI",
+              "codeNm": "인증기획과(구)"
+            },
+            {
+              "code": "BLJ",
+              "codeNm": "표준기획과(구)"
+            },
+            {
+              "code": "BLX",
+              "codeNm": "분석시험평가국(구)"
+            },
+            {
+              "code": "BMA",
+              "codeNm": "행정관리팀"
+            },
+            {
+              "code": "BMB",
+              "codeNm": "공무원인사팀"
+            },
+            {
+              "code": "BMC",
+              "codeNm": "군인사팀"
+            },
+            {
+              "code": "BMD",
+              "codeNm": "경리팀"
+            },
+            {
+              "code": "BME",
+              "codeNm": "보급관리팀"
+            },
+            {
+              "code": "BMF",
+              "codeNm": "시설관리팀"
+            },
+            {
+              "code": "BMG",
+              "codeNm": "비상계획팀"
+            },
+            {
+              "code": "BMH",
+              "codeNm": "보안지원팀"
+            },
+            {
+              "code": "BMI",
+              "codeNm": "지원관리팀"
+            },
+            {
+              "code": "BMJ",
+              "codeNm": "인사기획팀"
+            },
+            {
+              "code": "BMK",
+              "codeNm": "인사운영팀"
+            },
+            {
+              "code": "BML",
+              "codeNm": "경리보급팀"
+            },
+            {
+              "code": "BMX",
+              "codeNm": "운영지원과"
+            },
+            {
+              "code": "BNS",
+              "codeNm": "정책조정혁신담당관"
+            },
+            {
+              "code": "BNT",
+              "codeNm": "조직인사담당관"
+            },
+            {
+              "code": "BOA",
+              "codeNm": "통제정책담당관"
+            },
+            {
+              "code": "BOB",
+              "codeNm": "품목통제담당관"
+            },
+            {
+              "code": "BOC",
+              "codeNm": "기술통제담당관"
+            },
+            {
+              "code": "BOD",
+              "codeNm": "품목심사담당관"
+            },
+            {
+              "code": "BOE",
+              "codeNm": "기술분석담당관"
+            },
+            {
+              "code": "BOF",
+              "codeNm": "품목기술심사담당관"
+            },
+            {
+              "code": "BOX",
+              "codeNm": " 방산기술통제관"
+            },
+            {
+              "code": "BPA",
+              "codeNm": "분석평가국"
+            }
+          ]
+        },
+        "numOfRows": 100,
+        "pageNo": 1,
+        "totalCount": 1175
+      }
+    }
+  }
+}
